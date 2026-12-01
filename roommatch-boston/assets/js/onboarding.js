@@ -51,7 +51,7 @@ function finishOnboarding(){
  const finish=async(photo)=>{
   const didSave=await window.roommatchRegisterAccount({name,school,email,phone,area,bio,photo:photo||'',password:$('ob-password').value,prefs:{...prefs,budget:Number($('ob-budget').value),commute:Number($('ob-commute').value),sleep:$('ob-sleep').value,clean:$('ob-clean').value,mustSmoke:$('ob-smoke').value==='yes'}});
   if(!didSave)return;
-  if(didSave==='pending'){clearIdentityFiles();ephemeralFiles.avatar=null;showAuthGateway();$('gateway-error').textContent='가입 확인 이메일을 보냈어요. 메일의 인증 링크를 누른 다음 이 화면에서 로그인해 주세요. (메일 발송 한도에 따라 지연될 수 있어요.)';$('gateway-error').classList.add('has-error');return;}
+  if(didSave==='pending'){clearIdentityFiles();ephemeralFiles.avatar=null;showAuthGateway();$('gateway-email').value=email;$('gateway-error').textContent=currentLang==='en'?'Sign-up received, but no login session was issued. Email confirmation may be required. If no email arrives, contact the administrator.':'가입 요청은 접수됐지만 로그인 세션이 생성되지 않았어요. 이메일 인증이 필요할 수 있으며, 메일이 오지 않으면 관리자에게 문의해 주세요.';$('gateway-error').classList.add('has-error');return;}
   // Store only non-ID profile details in local storage; files were used for preview only.
   // Member profile is stored in Supabase. Do not duplicate personal data in localStorage.
   // Different signup profiles should not inherit somebody else's matching state.
