@@ -22,7 +22,13 @@ window.roommatchRegisterAccount=async function({name,school,email,phone,area,bio
   }
   // If email confirmation is enabled, Supabase deliberately does not create a session yet.
   // Never claim account access until an authenticated session exists.
-  if(!data?.session){return 'pending';}
+  if(!data?.session){
+   // A missing session is not evidence that an email was delivered.
+   if(Array.isArray(data?.user?.identities)&&data.user.identities.length===0){
+    formError(currentLang==='en'?'This email may already be registered. Try logging in or contact the administrator.':'이미 등록된 이메일일 수 있어요. 로그인하거나 관리자에게 문의해 주세요.','ob-email');return false;
+   }
+   return 'pending';
+  }
   const {data:profile,error:profileError}=await roommatchDb.from('member_profiles').select('id').eq('id',data.user.id).maybeSingle();
   if(profileError||!profile){await roommatchDb.auth.signOut();formError('가입 정보 저장을 확인하지 못했어요. 관리자에게 문의해 주세요.');return false;}
   // Only profile photo for this local visit remains local; ID and selfie never uploaded.
@@ -45,7 +51,10 @@ async function browserLogin(event){
  const submit=$('gateway-login-form').querySelector('[type=submit]');submit.disabled=true;
  try{
   const {data,error}=await roommatchDb.auth.signInWithPassword({email,password});
-  if(error)return loginError('로그인 실패: '+error.message);
+  if(error){
+   if(error.code==='email_not_confirmed'||/email not confirmed/i.test(error.message))return loginError(currentLang==='en'?'Email is not confirmed. Contact the administrator if confirmation mail is unavailable.':'이메일 인증이 완료되지 않았어요. 인증 메일이 오지 않으면 관리자에게 문의해 주세요.');
+   return loginError((currentLang==='en'?'Login failed: ':'로그인 실패: ')+error.message);
+  }
   const {data:account,error:profileError}=await roommatchDb.from('member_profiles').select('id,full_name,email,phone,school,area,budget,sleep,cleanliness,bio').eq('id',data.user.id).maybeSingle();
   if(profileError||!account){await roommatchDb.auth.signOut();return loginError('등록된 회원 프로필을 찾지 못했어요.');}
   visitContact={email:account.email||email,phone:account.phone||''};accountId=data.user.id;
