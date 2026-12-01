@@ -26,11 +26,11 @@
     <main class="gateway-form-area"><div class="gateway-card">
       <span class="gateway-caption">WELCOME TO ROOMMATCH</span><h2>Welcome back!</h2><p class="gateway-intro">계정이 있다면 로그인하고, 처음이라면 회원가입을 시작하세요.</p>
       <div class="gateway-main-switch"><button type="button" class="active" id="gateway-login-tab">로그인 <small>Log In</small></button><button type="button" id="gateway-signup-tab">회원가입 <small>Sign Up</small></button></div>
-      <form id="gateway-login-form" novalidate autocomplete="off">
+      <form id="gateway-login-form" novalidate autocomplete="on">
         <div class="gateway-method" role="tablist" aria-label="Login method"><button type="button" class="active" data-login-mode="email" aria-selected="true">Email</button><button type="button" data-login-mode="mobile" aria-selected="false" disabled title="SMS 인증 연결 후 제공">Mobile (준비 중)</button></div>
-        <label id="gateway-email-field" class="gateway-input"><span>이메일 주소</span><input id="gateway-email" type="email" placeholder="you@university.edu" autocomplete="off" /></label>
+        <label id="gateway-email-field" class="gateway-input"><span>이메일 주소</span><input id="gateway-email" name="username" type="email" placeholder="you@university.edu" autocomplete="section-roommatch-login username" autocapitalize="none" spellcheck="false" /></label>
         <div id="gateway-mobile-field" class="gateway-phone-row hidden"><label class="gateway-input gateway-dial"><span>국가번호</span><select id="gateway-dial"><option value="+1">🇺🇸 +1</option><option value="+82">🇰🇷 +82</option><option value="+44">🇬🇧 +44</option><option value="+86">🇨🇳 +86</option></select></label><label class="gateway-input gateway-phone"><span>전화번호</span><input id="gateway-phone" type="tel" inputmode="tel" placeholder="123-456-7890" autocomplete="off" /></label></div>
-        <label class="gateway-input gateway-password"><span>비밀번호</span><input id="gateway-password" type="password" placeholder="가입할 때 설정한 비밀번호" autocomplete="off" /></label>
+        <label class="gateway-input gateway-password"><span>비밀번호</span><input id="gateway-password" name="password" type="password" placeholder="RoomMatch 계정 비밀번호" autocomplete="section-roommatch-login current-password" /></label>
         <div class="gateway-login-tools"><label class="gateway-password-toggle"><input type="checkbox" id="gateway-show-password" /> 비밀번호 보기</label><span id="gateway-account-status" aria-live="polite"></span></div><p id="gateway-error" class="gateway-error" role="alert" aria-live="polite"></p>
         <button type="submit" class="gateway-submit">로그인하기 <span>→</span></button>
       </form>
@@ -62,7 +62,7 @@
    </div>
    <div class="auth-contact-area">
     <div id="auth-email-panel" class="auth-contact-panel">
-     <label for="ob-email" class="auth-contact-label"><span data-i18n="emailAddress">Email Address *</span><input id="ob-email" type="email" required autocomplete="email" placeholder="you@university.edu" /></label>
+     <label for="ob-email" class="auth-contact-label"><span data-i18n="emailAddress">Email Address *</span><input id="ob-email" type="email" required autocomplete="section-roommatch-signup email" placeholder="you@university.edu" /></label>
     </div>
     <div id="auth-mobile-panel" class="auth-contact-panel hidden">
      <label class="auth-phone-code"><span data-i18n="dialCode">Dial Code *</span><select id="ob-dial-code" aria-label="Country dial code"><option value="+1">🇺🇸 +1</option><option value="+82">🇰🇷 +82</option><option value="+44">🇬🇧 +44</option><option value="+86">🇨🇳 +86</option><option value="+1">🇨🇦 +1 (CA)</option></select></label>
@@ -74,7 +74,7 @@
     <label><span data-i18n="fullName">이름 *</span><input id="ob-name" required minlength="2" maxlength="32" autocomplete="name" placeholder="예: 김지민 / Alex Kim" /></label>
     <label><span data-i18n="university">소속 대학 *</span><select id="ob-school" required><option value="">학교 선택</option><option>Northeastern University</option><option>Boston University</option><option>Boston College</option><option>Berklee College of Music</option><option>Emerson College</option><option>Harvard University</option><option>Tufts University</option><option value="other">Other — 직접 입력</option></select><input class="conditional-input hidden" id="ob-school-other" maxlength="80" placeholder="학교 이름을 입력해 주세요" aria-label="직접 입력하는 학교 이름" /></label>
    </div>
-   <label class="signup-secret"><span>비밀번호 설정 *</span><input id="ob-password" type="password" required minlength="8" maxlength="100" placeholder="8자 이상 입력" autocomplete="new-password" /></label>
+   <label class="signup-secret"><span>비밀번호 설정 *</span><input id="ob-password" type="password" required minlength="8" maxlength="100" placeholder="8자 이상 입력" autocomplete="section-roommatch-signup new-password" /></label>
    <p class="signup-password-help">Supabase 계정 로그인에 사용할 비밀번호입니다. 개인별로 안전한 비밀번호를 설정해 주세요.</p>
    <div class="auth-social-section"><span data-i18n="authConnect">Connect with</span><div class="auth-social-buttons">
     <button type="button" class="auth-social-btn google" data-social="Google" aria-label="Continue with Google"><span class="google-g">G</span></button>
@@ -160,4 +160,4 @@
 <script src="assets/js/onboarding.js"></script>
 <script src="assets/js/feed.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="assets/js/auth.js"></script></body></html>
+<script src="assets/js/auth.js?v=20261130-2"></script></body></html>
