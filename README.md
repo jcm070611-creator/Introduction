@@ -6,6 +6,8 @@
 
 **[Launch RoomMatch Boston](https://lighthearted-fenglisu-d6de66.netlify.app/)**
 
+**[RoomMatch Admin Console (authorized administrators only)](https://golden-duckanoo-a1d004.netlify.app/)**
+
 ## Features
 
 - Four-step registration, profile setup, and login using Supabase Auth
@@ -33,3 +35,7 @@ RoomMatch Boston — student innovation team.
 ## Development and deployment
 
 Open with a local HTTP server for reliable module/auth behavior, or deploy this directory to a static host such as Netlify. For production, confirm allowed redirect URLs, database policies, duplicate-number handling, and security review before inviting real users.
+
+## Login troubleshooting (November 30, 2026)
+
+The student and admin sites use the same Supabase account credentials. Admin accounts also need a student profile to access the student site. The student login form now distinguishes sign-in and sign-up autofill fields and clears rejected passwords. If Chrome fills an old password, enter the current password manually and update the saved password in Chrome Password Manager. Incognito mode can help diagnose browser-specific issues. Browser password managers control stored credentials; a website cannot delete or guarantee suppression of them. The Netlify URLs above are unchanged. Student source updates require redeployment to the existing student Netlify project unless continuous deployment is configured.
