@@ -44,7 +44,7 @@ function loginError(message,id){$('gateway-error').textContent='⚠ '+message;$(
 async function browserLogin(event){
  event.preventDefault();
  if(!roommatchDb)return loginError('계정 서버 연결에 실패했어요. 인터넷 연결을 확인해 주세요.');
- const password=$('gateway-password').value;
+ const password=$('gateway-password').value; // Read the current input, never a cached application password.
  if(!password)return loginError('비밀번호를 입력해 주세요.','gateway-password');
  const email=$('gateway-email').value.trim().toLowerCase();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return loginError('이메일 주소를 입력해 주세요.','gateway-email');
@@ -53,6 +53,10 @@ async function browserLogin(event){
   const {data,error}=await roommatchDb.auth.signInWithPassword({email,password});
   if(error){
    if(error.code==='email_not_confirmed'||/email not confirmed/i.test(error.message))return loginError(currentLang==='en'?'Email is not confirmed. Contact the administrator if confirmation mail is unavailable.':'이메일 인증이 완료되지 않았어요. 인증 메일이 오지 않으면 관리자에게 문의해 주세요.');
+   if(error.code==='invalid_credentials'||/invalid login credentials/i.test(error.message)){
+    $('gateway-password').value='';
+    return loginError(currentLang==='en'?'Email or password not accepted. Enter your current RoomMatch password manually; update any old saved password. Admin and student accounts use the same credentials.':'이메일 또는 비밀번호가 일치하지 않아요. 저장된 이전 비밀번호 대신 현재 RoomMatch 비밀번호를 직접 입력해 주세요. 관리자용과 학생용은 같은 계정 비밀번호를 사용해요.','gateway-password');
+   }
    return loginError((currentLang==='en'?'Login failed: ':'로그인 실패: ')+error.message);
   }
   const {data:account,error:profileError}=await roommatchDb.from('member_profiles').select('id,full_name,email,phone,school,area,budget,sleep,cleanliness,bio').eq('id',data.user.id).maybeSingle();
